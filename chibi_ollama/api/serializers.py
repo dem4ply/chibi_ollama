@@ -49,11 +49,34 @@ class Generate( Schema ):
     done_reason = fields.String()
     eval_count = fields.Integer()
     eval_duration = TimeDelta( 'nanoseconds' )
-    laod_duration = TimeDelta( 'nanoseconds' )
+    load_duration = TimeDelta( 'nanoseconds' )
     model = fields.String()
     prompt_eval_count = fields.Integer()
     prompt_eval_duration = TimeDelta( 'nanoseconds' )
     response = fields.String()
+    total_duration = TimeDelta( 'nanoseconds' )
+    thinking = fields.String()
+
+    class Meta:
+        unknown = INCLUDE
+
+
+class Message( Schema ):
+    content = fields.String()
+    role = fields.String()
+
+
+class Chat( Schema ):
+    created_at = fields.DateTime()
+    done = fields.Boolean()
+    done_reason = fields.String()
+    eval_count = fields.Integer()
+    eval_duration = TimeDelta( 'nanoseconds' )
+    load_duration = TimeDelta( 'nanoseconds' )
+    model = fields.String()
+    message = fields.Nested( Message )
+    prompt_eval_count = fields.Integer()
+    prompt_eval_duration = TimeDelta( 'nanoseconds' )
     total_duration = TimeDelta( 'nanoseconds' )
     thinking = fields.String()
 

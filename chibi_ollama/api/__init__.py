@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from chibi_api import Chibi_api
 from chibi_api.chibi_api import Chibi_inner_api
-from .response import Generate as Generate_response
+from .response import Generate as Generate_response, Chat as Chat_response
 
 from chibi.config import configuration
 
@@ -15,8 +15,12 @@ if not configuration.ollama.schema:
 class ollama_api_inner( Chibi_inner_api ):
     @property
     def generate( self ):
-        url = "api/generate"
-        url = self._build_url( url, response_class=Generate_response )
+        url = self._build_url( "generate", response_class=Generate_response )
+        return url
+
+    @property
+    def chat( self ):
+        url = self._build_url( "chat", response_class=Chat_response )
         return url
 
 
@@ -32,4 +36,8 @@ class Ollama_api( Chibi_api ):
 
     @property
     def generate( self ):
-        return self.API.generate
+        return self.API.api.generate
+
+    @property
+    def chat( self ):
+        return self.API.api.chat
