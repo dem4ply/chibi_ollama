@@ -16,3 +16,15 @@ class Test_model( VCRTestCase ):
     def test_model_chat_return_a_instance_of_chat( self ):
         chat = self.model.chat()
         self.assertIsInstance( chat, Chat )
+
+    def test_generate_generate_input_should_have_options( self ):
+        self.model.options.seed = 86
+        self.model.options.temperature = 0
+        result = self.model.build_generate_input( "hola" )
+        self.assertIn( "options", result )
+        self.assertIsInstance( result.options, dict )
+        self.assertIn( "seed", result.options )
+        self.assertEqual( result.options.seed, self.model.options.seed )
+        self.assertIn( "temperature", result.options )
+        self.assertEqual( result.options.temperature, self.model.options.temperature )
+

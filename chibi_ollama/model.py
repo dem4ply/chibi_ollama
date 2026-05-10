@@ -7,17 +7,23 @@ class Model:
     def __init__( self, name, think=False ):
         self.name = name
         self.think = think
+        self.options = Chibi_atlas()
 
-    def generate( self, prompt ):
-        """
-        llama la funcion generate del api para el modelo
-        """
+    def build_generate_input( self, prompt ):
         data = Chibi_atlas()
         data.model = self.name
         data.think = self.think
         data.prompt = prompt
         data.stream = False
+        if self.options:
+            data.options = self.options
+        return data
 
+    def generate( self, prompt ):
+        """
+        llama la funcion generate del api para el modelo
+        """
+        data = self.build_generate_input( prompt )
         response = self.api.generate.post( json=data )
         return response.native
 
