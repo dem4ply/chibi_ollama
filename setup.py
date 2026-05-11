@@ -8,7 +8,7 @@ with open('README.rst') as readme_file:
 with open('HISTORY.rst') as history_file:
     history = history_file.read()
 
-requirements = [ 'chibi_api>=0.1.0' ]
+requirements = [ 'chibi_api>=0.1.0', 'chibi_marshmallow>=1.0.0' ]
 
 setup(
     author="dem4ply",
