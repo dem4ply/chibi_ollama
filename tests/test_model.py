@@ -26,5 +26,5 @@ class Test_model( VCRTestCase ):
         self.assertIn( "seed", result.options )
         self.assertEqual( result.options.seed, self.model.options.seed )
         self.assertIn( "temperature", result.options )
-        self.assertEqual( result.options.temperature, self.model.options.temperature )
-
+        self.assertEqual(
+            result.options.temperature, self.model.options.temperature )

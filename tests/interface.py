@@ -1,8 +1,3 @@
-from vcr_unittest import VCRTestCase
-from chibi_ollama.model import Model
-from chibi_ollama.chat import Chat, Chat_history
-from chibi_ollama.tools import Function
-
 from tests.test_chat import google_search, Model_with_tools
 
 
@@ -27,9 +22,20 @@ class Test_interface( Model_with_tools ):
             'tool_calls': [ self.tool_function ]
         }
 
-
     def test_response_of_write_cast_to_string_should_be_message( self ):
         response = self.chat.write( self.question )
         message = str( response[0] )
         self.assertTrue( message.endswith( response[0].message.content ) )
         self.assertTrue( message.startswith( response[0].message.role ) )
+
+    def test_write_with_tools_should_return_the_answer_tool( self ):
+        response = self.chat.write( self.question )
+        self.assertTrue( response[0].message.tool_calls[0].answer )
+        self.assertEqual( response[1].message.role, "assistant" )
+        self.assertEqual(
+            response[1].message.content,
+            (
+                "Espero que la información sea útil. ¿Hay algo más en "
+                "lo que pueda ayudarte?"
+            )
+        )

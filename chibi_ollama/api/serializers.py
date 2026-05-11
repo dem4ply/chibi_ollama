@@ -1,6 +1,5 @@
 import datetime
 from marshmallow import Schema, INCLUDE, fields, post_load
-from marshmallow.experimental.context import Context
 from chibi_ollama.tools import Tool_question
 from chibi_ollama.chat import Chat_history
 from chibi_marshmallow import fields as chibi_field
@@ -114,7 +113,6 @@ class Chat( Schema ):
     total_duration = TimeDelta( 'nanoseconds' )
     thinking = fields.String()
     chat = chibi_field.Context()
-
 
     class Meta:
         unknown = INCLUDE

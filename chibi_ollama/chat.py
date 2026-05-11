@@ -25,35 +25,33 @@ class Chat:
             data.options = self.model.options
         return data
 
-    def build_write_input( self, message, role ):
+    def build_write_input( self, message, role, images=None ):
         data = self.build_write_messages()
         new_message = Chat_history()
         new_message.message = Chibi_atlas()
         new_message.message.role = role
         new_message.message.content = message
         new_message.chat = self
+        if images:
+            new_message.message.images = self.model.encode_images( images )
         self._history_responses.append( None )
         self.history.append( new_message )
         data.messages.append( new_message.message )
 
         return data
 
-    def write( self, message, role="user" ):
+    def write( self, message, role="user", images=None ):
         """
-        data = Chibi_atlas()
-        data.model = self.model.name
-        data.think = self.model.think
-        data.stream = False
-        data.messages = self.messages
-        data.messages.append( {
-            "role": role,
-            "content": message,
-        } )
-        if self.tools:
-            data.tools = [ t.to_dict() for t in self.tools ]
+        escribe un mensaje en el chat
+
+        Parameters
+        ----------
+        message: str
+        role: str
+        images: Chibi_path or list of Chibi_path
         """
 
-        data = self.build_write_input( message, role )
+        data = self.build_write_input( message, role, images=images )
 
         response = self.model.api.chat.post( json=data )
         response.context.chat = self

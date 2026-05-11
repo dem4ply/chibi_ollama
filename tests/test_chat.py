@@ -1,6 +1,6 @@
 from vcr_unittest import VCRTestCase
 from chibi_ollama.model import Model
-from chibi_ollama.chat import Chat, Chat_history
+from chibi_ollama.chat import Chat_history
 from chibi_ollama.tools import Function
 
 

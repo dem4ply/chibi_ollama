@@ -1,6 +1,8 @@
+import base64
 from chibi_atlas import Chibi_atlas
 from chibi_ollama.api import Ollama_api
 from chibi_ollama.chat import Chat
+from chibi.file import Chibi_path
 
 
 class Model:
@@ -9,21 +11,28 @@ class Model:
         self.think = think
         self.options = Chibi_atlas()
 
-    def build_generate_input( self, prompt ):
+    def build_generate_input( self, prompt, images=None ):
         data = Chibi_atlas()
         data.model = self.name
         data.think = self.think
         data.prompt = prompt
+        if images:
+            data.images = self.encode_images( images )
         data.stream = False
         if self.options:
             data.options = self.options
         return data
 
-    def generate( self, prompt ):
+    def generate( self, prompt, images=None ):
         """
         llama la funcion generate del api para el modelo
+
+        Parameters
+        ----------
+        prompt: str
+        images: Chibi_path or list of Chibi_path
         """
-        data = self.build_generate_input( prompt )
+        data = self.build_generate_input( prompt, images=images )
         response = self.api.generate.post( json=data )
         return response.native
 
@@ -43,3 +52,21 @@ class Model:
     @property
     def api( self ):
         return Ollama_api()
+
+    def encode_images( self, images ):
+        """
+        encodifica las images a base64
+
+        Parameters
+        ----------
+        images: Chibi_path or list of Chibi_path
+        """
+        if isinstance( images, Chibi_path ):
+            images = [ images ]
+
+        result = []
+        for image in images:
+            image_file = image.open( is_binary=True )
+            result.append(
+                base64.b64encode( image_file.read() ).decode( "utf-8" ) )
+        return result

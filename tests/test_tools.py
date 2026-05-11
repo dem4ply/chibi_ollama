@@ -1,24 +1,21 @@
 import unittest
-from vcr_unittest import VCRTestCase
-from chibi_ollama.model import Model
-from chibi_ollama.chat import Chat
 from chibi_ollama.tools import Function, Tool_question
 from chibi_atlas import Chibi_atlas
 
 
-expected_google_search= {
-  'type': 'function',
-  'function': {
-    'name': 'google search',
-    'description': 'hace busquedas usando el motor de google',
-    'parameters': {
-      'type': 'object',
-      'required': [ 'text' ],
-      'properties': {
-        'text': {'type': 'string', 'description': 'texto a buscar'},
-      },
+expected_google_search = {
+    'type': 'function',
+    'function': {
+        'name': 'google search',
+        'description': 'hace busquedas usando el motor de google',
+        'parameters': {
+            'type': 'object',
+            'required': [ 'text' ],
+            'properties': {
+                'text': {'type': 'string', 'description': 'texto a buscar' },
+            },
+        },
     },
-  },
 }
 
 google_search = Function()
